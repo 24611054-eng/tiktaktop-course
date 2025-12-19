@@ -49,32 +49,48 @@
     </section>
 
     <!-- Pendaftaran -->
+    <
     <section id="pendaftaran">
       <h2>Pendaftaran Anggota</h2>
-      <form>
+
+      <form id="formPendaftaran">
         <label>Nama Lengkap</label>
-        <input type="text" required />
+        <input type="text" name="nama" required />
 
         <label>Program Kursus</label>
-        <select>
-          <option>Desain Grafis</option>
-          <option>Web Programming</option>
-          <option>Data Analysis</option>
+        <select name="kelas" required>
+          <option value="">-- Pilih Program --</option>
+          <option value="Desain Grafis">Desain Grafis</option>
+          <option value="Web Programming">Web Programming</option>
+          <option value="Data Analysis">Data Analysis</option>
         </select>
 
         <label>NIK / Nomor Induk Siswa</label>
-        <input type="text" />
+        <input type="text" name="nis" required />
 
         <label>Alamat</label>
-        <textarea></textarea>
+        <textarea name="alamat" required></textarea>
 
         <label>Nomor WhatsApp</label>
-        <input type="text" />
+        <input type="text" name="telepon" required />
 
         <button type="submit">Daftar</button>
       </form>
+      <script>
+        document.getElementById("formPendaftaran").addEventListener("submit", function (e) {
+          e.preventDefault();
+          fetch("https://script.google.com/macros/s/AKfycbz6WJwVav6-https://script.google.com/macros/s/AKfycbz6WJwVav6-7vgJwQ3deeYfHBnhReayA2ATzKs96uc56aTAnMeGZLVTyJXde99I59Sd/exec/exec", {
+            method: "POST",
+            body: new FormData(this),
+          })
+            .then(() => {
+              alert("Data berhasil disimpan");
+              this.reset();
+            })
+            .catch(() => alert("Gagal menyimpan data"));
+        });
+      </script>
     </section>
-
     <!-- Informasi Layanan -->
     <section id="informasi">
       <h2>Informasi Layanan</h2>
